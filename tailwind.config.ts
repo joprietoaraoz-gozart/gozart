@@ -9,7 +9,7 @@ const config: Config = {
         graphite: "#484640",
         stone: "#848271",
         sand: "#C1BDB4",
-        cream: "#F0F3E0",
+        cream: "#FAFBF5",
       },
       fontFamily: {
         display: ["var(--font-poller)", "sans-serif"],
