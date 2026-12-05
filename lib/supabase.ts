@@ -27,6 +27,7 @@ export type Obra = {
   imagenes: string[] | null;
   descripcion: string | null;
   texto: string | null;
+  stock: boolean | null;
   orden: number | null;
   created_at: string;
 };
