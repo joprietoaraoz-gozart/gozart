@@ -32,7 +32,7 @@ export default function LoginPage() {
         onSubmit={handleSubmit}
         className="w-full max-w-xs bg-charcoal/0"
       >
-        <h1 className="font-display text-3xl tracking-logo mb-6 text-center">
+        <h1 className="font-sans text-3xl mb-6 text-center">
           gozart
         </h1>
         <input
@@ -40,13 +40,13 @@ export default function LoginPage() {
           placeholder="Contraseña"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
-          className="w-full border border-sand bg-cream px-3 py-2.5 text-sm mb-3 text-charcoal outline-none focus:border-charcoal"
+          className="w-full border border-sand bg-cream px-3 py-2.5 text-sm mb-3 text-texto outline-none focus:border-charcoal"
           autoFocus
         />
         {error && <p className="text-xs text-red-700 mb-3">{error}</p>}
         <button
           type="submit"
-          className="w-full bg-charcoal text-cream py-2.5 text-sm hover:bg-graphite transition-colors"
+          className="w-full border border-texto text-texto py-2.5 text-sm hover:bg-sand/40 transition-colors"
         >
           Entrar
         </button>

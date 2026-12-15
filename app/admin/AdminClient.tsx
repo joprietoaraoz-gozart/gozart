@@ -165,12 +165,12 @@ export default function AdminClient({
   return (
     <main className="bg-cream min-h-screen px-6 md:px-12 py-10 max-w-5xl mx-auto">
       <div className="flex items-center justify-between mb-10">
-        <h1 className="font-display text-3xl tracking-logo">
+        <h1 className="font-sans text-3xl">
           gozart admin
         </h1>
         <button
           onClick={logout}
-          className="text-xs text-stone hover:text-charcoal underline"
+          className="text-xs text-texto hover:text-texto underline"
         >
           Cerrar sesión
         </button>
@@ -181,7 +181,7 @@ export default function AdminClient({
         onSubmit={guardar}
         className="border border-sand p-5 md:p-6 mb-12 grid grid-cols-1 md:grid-cols-2 gap-4"
       >
-        <h2 className="col-span-full font-sans text-sm text-graphite uppercase">
+        <h2 className="col-span-full font-sans text-sm text-texto uppercase">
           {form.id ? "Editar obra" : "Nueva obra"}
         </h2>
 
@@ -242,7 +242,7 @@ export default function AdminClient({
           className="col-span-full border border-sand bg-cream px-3 py-2 text-sm outline-none focus:border-charcoal leading-relaxed"
         />
 
-        <p className="col-span-full text-xs text-stone -mb-2">Foto principal</p>
+        <p className="col-span-full text-xs text-texto -mb-2">Foto principal</p>
         <div className="col-span-full flex items-center gap-4">
           <input
             type="file"
@@ -253,7 +253,7 @@ export default function AdminClient({
             }}
             className="text-xs"
           />
-          {subiendo && <span className="text-xs text-stone">Subiendo...</span>}
+          {subiendo && <span className="text-xs text-texto">Subiendo...</span>}
           {form.imagen_url && (
             <div className="relative w-16 h-16">
               <Image
@@ -266,7 +266,7 @@ export default function AdminClient({
           )}
         </div>
 
-        <p className="col-span-full text-xs text-stone -mb-2">
+        <p className="col-span-full text-xs text-texto -mb-2">
           Fotos adicionales (podés elegir varias juntas)
         </p>
         <div className="col-span-full">
@@ -287,7 +287,7 @@ export default function AdminClient({
                   <div className="relative w-16 h-16 bg-sand/30">
                     <Image src={url} alt={`foto ${i + 2}`} fill className="object-cover" />
                   </div>
-                  <div className="flex gap-2 text-xs text-stone">
+                  <div className="flex gap-2 text-xs text-texto">
                     <button type="button" onClick={() => moverAdicional(i, -1)} aria-label="Mover a la izquierda">←</button>
                     <button type="button" onClick={() => quitarAdicional(url)} className="text-red-800" aria-label="Quitar foto">✕</button>
                     <button type="button" onClick={() => moverAdicional(i, 1)} aria-label="Mover a la derecha">→</button>
@@ -302,7 +302,7 @@ export default function AdminClient({
           <button
             type="submit"
             disabled={guardando || subiendo}
-            className="bg-charcoal text-cream px-5 py-2.5 text-sm rounded-md hover:bg-graphite transition-colors disabled:opacity-50"
+            className="border border-texto text-texto px-5 py-2.5 text-sm rounded-md hover:bg-sand/40 transition-colors disabled:opacity-50"
           >
             {guardando ? "Guardando..." : form.id ? "Guardar cambios" : "Agregar obra"}
           </button>
@@ -310,7 +310,7 @@ export default function AdminClient({
             <button
               type="button"
               onClick={resetForm}
-              className="text-sm text-stone hover:text-charcoal"
+              className="text-sm text-texto hover:text-texto"
             >
               Cancelar edición
             </button>
@@ -319,7 +319,7 @@ export default function AdminClient({
       </form>
 
       {/* Listado */}
-      <h2 className="font-sans text-sm text-graphite uppercase mb-4">
+      <h2 className="font-sans text-sm text-texto uppercase mb-4">
         Catálogo ({obras.length})
       </h2>
       <div className="space-y-2">
@@ -339,15 +339,15 @@ export default function AdminClient({
               )}
             </div>
             <div className="flex-1 min-w-0">
-              <p className="text-sm text-charcoal truncate">{o.titulo}</p>
-              <p className="text-xs text-stone truncate">
+              <p className="text-sm text-texto truncate">{o.titulo}</p>
+              <p className="text-xs text-texto truncate">
                 {o.artista} · {o.tamano1 ?? "sin tamaño"} · {o.precio1 != null ? `$${o.precio1}` : "sin precio"}
                 {o.tamano2 ? ` / ${o.tamano2} · $${o.precio2}` : ""}
               </p>
             </div>
             <button
               onClick={() => editarObra(o)}
-              className="text-xs text-graphite hover:text-charcoal underline flex-shrink-0"
+              className="text-xs text-texto hover:text-texto underline flex-shrink-0"
             >
               Editar
             </button>

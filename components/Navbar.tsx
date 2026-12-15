@@ -32,11 +32,11 @@ export default function Navbar() {
       }`}
     >
       <div className="max-w-7xl mx-auto px-6 md:px-12 flex items-center justify-between h-16 md:h-20">
-        <Link href="/" className="text-charcoal">
+        <Link href="/" className="text-texto">
           <Logo className="h-7 md:h-8 w-auto" />
         </Link>
 
-        <nav className="hidden md:flex items-center gap-8 text-sm text-graphite">
+        <nav className="hidden md:flex items-center gap-8 text-sm text-texto">
           {LINKS.map((l) => (
             <a
               key={l.href}
@@ -51,7 +51,7 @@ export default function Navbar() {
 
         <button
           onClick={() => setOpen(!open)}
-          className="md:hidden text-charcoal text-sm"
+          className="md:hidden text-texto text-sm"
           aria-label="Menú"
         >
           {open ? "Cerrar" : "Menú"}
@@ -59,7 +59,7 @@ export default function Navbar() {
       </div>
 
       {open && (
-        <div className="md:hidden bg-cream border-t border-sand/60 px-6 py-6 flex flex-col gap-4 text-sm text-graphite">
+        <div className="md:hidden bg-cream border-t border-sand/60 px-6 py-6 flex flex-col gap-4 text-sm text-texto">
           {LINKS.map((l) => (
             <a key={l.href} href={isHome ? l.href : `/${l.href}`} onClick={() => setOpen(false)}>
               {l.label}

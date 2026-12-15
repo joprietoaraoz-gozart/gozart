@@ -22,8 +22,8 @@ export default function CatalogoGrid({ obras }: { obras: Obra[] }) {
           onClick={() => setFiltro(null)}
           className={`inline-block mx-2 my-1 pb-0.5 border-b ${
             filtro === null
-              ? "border-charcoal text-charcoal"
-              : "border-transparent text-stone hover:text-charcoal"
+              ? "border-charcoal text-texto"
+              : "border-transparent text-texto hover:text-texto"
           }`}
         >
           Todos
@@ -34,8 +34,8 @@ export default function CatalogoGrid({ obras }: { obras: Obra[] }) {
             onClick={() => setFiltro(a)}
             className={`inline-block mx-2 my-1 pb-0.5 border-b ${
               filtro === a
-                ? "border-charcoal text-charcoal"
-                : "border-transparent text-stone hover:text-charcoal"
+                ? "border-charcoal text-texto"
+                : "border-transparent text-texto hover:text-texto"
             }`}
           >
             {a}
@@ -44,7 +44,7 @@ export default function CatalogoGrid({ obras }: { obras: Obra[] }) {
       </div>
 
       {visibles.length === 0 ? (
-        <p className="text-stone text-sm">No hay obras para mostrar todavía.</p>
+        <p className="text-texto text-sm">No hay obras para mostrar todavía.</p>
       ) : (
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-6 gap-y-10">
           {visibles.map((obra, i) => (

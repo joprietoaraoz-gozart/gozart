@@ -1,25 +1,12 @@
 import type { Metadata } from "next";
-import { Poller_One, Pinyon_Script, Arimo } from "next/font/google";
+import { Inter } from "next/font/google";
 import "./globals.css";
 import WhatsAppFlotante from "@/components/WhatsAppFlotante";
 
-const poller = Poller_One({
-  weight: "400",
+const inter = Inter({
   subsets: ["latin"],
-  variable: "--font-poller",
-  display: "swap",
-});
-
-const pinyon = Pinyon_Script({
-  weight: "400",
-  subsets: ["latin"],
-  variable: "--font-pinyon",
-  display: "swap",
-});
-
-const arimo = Arimo({
-  subsets: ["latin"],
-  variable: "--font-arimo",
+  weight: ["300", "400"],
+  variable: "--font-inter",
   display: "swap",
 });
 
@@ -35,10 +22,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="es">
-      <body
-        className={`${poller.variable} ${pinyon.variable} ${arimo.variable} font-sans`}
-      >
+    <html lang="es" className={inter.variable}>
+      <body className={`${inter.variable} font-sans`}>
         {children}
         <WhatsAppFlotante />
       </body>

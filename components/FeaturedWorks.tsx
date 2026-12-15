@@ -8,13 +8,13 @@ export default function FeaturedWorks({ obras }: { obras: Obra[] }) {
     <section id="obras" className="px-6 md:px-12 py-20 md:py-28 bg-sand/10">
       <div className="max-w-7xl mx-auto">
         <FadeIn className="text-center mb-14">
-          <p className="font-display text-3xl md:text-4xl mb-2 tracking-logo">
+          <p className="font-sans text-3xl md:text-4xl mb-2">
             Obras
           </p>
         </FadeIn>
 
         {obras.length === 0 ? (
-          <p className="text-center text-stone text-sm">
+          <p className="text-center text-texto text-sm">
             Todavía no hay obras cargadas.
           </p>
         ) : (
@@ -30,7 +30,7 @@ export default function FeaturedWorks({ obras }: { obras: Obra[] }) {
         <FadeIn className="text-center">
           <Link
             href="/catalogo"
-            className="inline-block border border-charcoal text-charcoal px-7 py-3 text-sm rounded-md hover:bg-charcoal hover:text-cream transition-colors"
+            className="inline-block border border-charcoal text-texto px-7 py-3 text-sm rounded-md hover:bg-sand/40 transition-colors"
           >
             Ver más obras
           </Link>

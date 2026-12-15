@@ -94,12 +94,12 @@ export default function ObraGaleria({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.25 }}
-            className="fixed inset-0 z-[60] bg-charcoal/95 flex items-center justify-center p-4 md:p-10"
+            className="fixed inset-0 z-[60] bg-cream/95 flex items-center justify-center p-4 md:p-10"
             onClick={() => setOpen(false)}
           >
             <button
               onClick={() => setOpen(false)}
-              className="absolute top-5 right-5 md:top-8 md:right-8 text-cream text-sm border border-cream/40 px-3 py-1.5 rounded-md hover:bg-cream hover:text-charcoal transition-colors z-10"
+              className="absolute top-5 right-5 md:top-8 md:right-8 text-texto text-sm border border-texto/40 px-3 py-1.5 rounded-md hover:bg-sand/40 transition-colors z-10"
               aria-label="Cerrar"
             >
               Cerrar ✕
@@ -109,14 +109,14 @@ export default function ObraGaleria({
               <>
                 <button
                   onClick={(e) => { e.stopPropagation(); mover(-1); }}
-                  className="absolute left-3 md:left-8 top-1/2 -translate-y-1/2 text-cream text-2xl border border-cream/40 w-10 h-10 rounded-md hover:bg-cream hover:text-charcoal transition-colors z-10"
+                  className="absolute left-3 md:left-8 top-1/2 -translate-y-1/2 text-texto text-2xl border border-texto/40 w-10 h-10 rounded-md hover:bg-sand/40 transition-colors z-10"
                   aria-label="Foto anterior"
                 >
                   ‹
                 </button>
                 <button
                   onClick={(e) => { e.stopPropagation(); mover(1); }}
-                  className="absolute right-3 md:right-8 top-1/2 -translate-y-1/2 text-cream text-2xl border border-cream/40 w-10 h-10 rounded-md hover:bg-cream hover:text-charcoal transition-colors z-10"
+                  className="absolute right-3 md:right-8 top-1/2 -translate-y-1/2 text-texto text-2xl border border-texto/40 w-10 h-10 rounded-md hover:bg-sand/40 transition-colors z-10"
                   aria-label="Foto siguiente"
                 >
                   ›

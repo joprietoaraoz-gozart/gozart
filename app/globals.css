@@ -7,21 +7,35 @@ html {
   scroll-padding-top: 90px;
 }
 
-body {
-  background-color: #fafbf5;
-  color: #484640;
+:root {
+  --font-base: var(--font-inter), "Helvetica Neue", Arial, sans-serif;
+  --font-peso: 300;
+  --font-peso-max: 400;
+  --color-texto: #484640;
+  --color-texto-rgb: 72 70 64; /* mismo color en RGB, para transparencias tipo border-texto/40 */
 }
 
-@layer base {
-  .font-sans {
-    letter-spacing: -0.01em;
-    line-height: 12px;
-    font-weight: 400;
-  }
+body {
+  background-color: #fafbf5;
+  font-family: var(--font-base);
+  font-weight: var(--font-peso);
+  letter-spacing: 0;
+  line-height: 1.6;
+  color: var(--color-texto);
+}
 
-  .font-display {
-    line-height: 15px;
-  }
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-weight: var(--font-peso);
+}
+
+b,
+strong {
+  font-weight: var(--font-peso-max);
 }
 
 /* Blanco puro solo se usa combinado con el cream, nunca solo — 

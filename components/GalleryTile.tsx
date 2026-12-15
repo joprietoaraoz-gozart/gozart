@@ -56,12 +56,12 @@ export default function GalleryTile({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.25 }}
-            className="fixed inset-0 z-[60] bg-charcoal/95 flex items-center justify-center p-4 md:p-10"
+            className="fixed inset-0 z-[60] bg-cream/95 flex items-center justify-center p-4 md:p-10"
             onClick={() => setOpen(false)}
           >
             <button
               onClick={() => setOpen(false)}
-              className="absolute top-5 right-5 md:top-8 md:right-8 text-cream text-sm border border-cream/40 px-3 py-1.5 rounded-md hover:bg-cream hover:text-charcoal transition-colors"
+              className="absolute top-5 right-5 md:top-8 md:right-8 text-texto text-sm border border-texto/40 px-3 py-1.5 rounded-md hover:bg-sand/40 transition-colors"
             >
               Cerrar ✕
             </button>

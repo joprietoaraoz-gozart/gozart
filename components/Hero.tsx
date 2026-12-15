@@ -68,7 +68,7 @@ export default function Hero() {
           {/* Logo + tagline + botones, centrados debajo de la tira de imágenes */}
           <div className="absolute inset-x-0 bottom-0 text-center">
             <div
-              className="relative mx-auto text-charcoal"
+              className="relative mx-auto text-texto"
               style={{
                 width: "clamp(147px, 17vw, 231px)",
                 aspectRatio: "191/150",
@@ -105,7 +105,7 @@ export default function Hero() {
       >
         <a
           href="#obras"
-          className="bg-charcoal text-cream px-6 py-3 text-sm rounded-md hover:bg-graphite transition-colors"
+          className="border border-texto text-texto px-6 py-3 text-sm rounded-md hover:bg-sand/40 transition-colors"
         >
           Ver obras
         </a>

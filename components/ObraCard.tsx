@@ -25,17 +25,17 @@ export default function ObraCard({ obra }: { obra: Obra }) {
 
       <Link href={href}>
         <h3
-          className="font-sans text-sm text-charcoal leading-tight hover:underline line-clamp-2 min-h-[2.5em]"
+          className="font-sans text-sm text-texto leading-tight hover:underline line-clamp-2 min-h-[2.5em]"
           title={obra.titulo}
         >
           {obra.titulo}
         </h3>
       </Link>
-      <p className="font-sans text-xs text-stone mb-1 truncate">
+      <p className="font-sans text-xs text-texto mb-1 truncate">
         {obra.artista}
         {obra.anio ? ` · ${obra.anio}` : ""}
       </p>
-      <p className="font-sans text-xs text-graphite mb-3">
+      <p className="font-sans text-xs text-texto mb-3">
         {!obra.stock || obra.precio1 == null
           ? "Consultar precio"
           : `$${obra.precio1.toLocaleString("es-AR")}`}
@@ -43,7 +43,7 @@ export default function ObraCard({ obra }: { obra: Obra }) {
 
       <Link
         href={href}
-        className="block w-full text-center border border-charcoal py-2.5 text-sm text-charcoal rounded-md hover:bg-charcoal hover:text-cream transition-colors"
+        className="block w-full text-center border border-charcoal py-2.5 text-sm text-texto rounded-md hover:bg-sand/40 transition-colors"
       >
         Ver obra
       </Link>

@@ -10,16 +10,10 @@ const config: Config = {
         stone: "#848271",
         sand: "#C1BDB4",
         cream: "#FAFBF5",
+        texto: "rgb(var(--color-texto-rgb) / <alpha-value>)",
       },
       fontFamily: {
-        display: ["var(--font-poller)", "sans-serif"],
-        script: ["var(--font-pinyon)", "cursive"],
-        sans: ["Helvetica Neue", "Helvetica", "Arial", "sans-serif"],
-      },
-      letterSpacing: {
-        // Aproximación del -10 de tracking que usás en Figma (las unidades no son
-        // 1:1 con CSS). Ajustá este valor a ojo comparando con el logo en Figma.
-        logo: "-0.1em",
+        sans: ["var(--font-base)"],
       },
     },
   },

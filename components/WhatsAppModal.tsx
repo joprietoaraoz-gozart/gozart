@@ -35,7 +35,7 @@ export default function WhatsAppModal({ obra }: { obra: Obra }) {
         href={`https://wa.me/${WHATSAPP_NUMBER}?text=${consulta}`}
         target="_blank"
         rel="noopener noreferrer"
-        className="block w-full text-center border border-charcoal py-2.5 text-sm text-charcoal rounded-md hover:bg-charcoal hover:text-cream transition-colors"
+        className="block w-full text-center border border-charcoal py-2.5 text-sm text-texto rounded-md hover:bg-sand/40 transition-colors"
       >
         Consultar
       </a>
@@ -46,7 +46,7 @@ export default function WhatsAppModal({ obra }: { obra: Obra }) {
     <>
       <button
         onClick={() => setOpen(true)}
-        className="w-full border border-charcoal py-2.5 text-sm text-charcoal rounded-md hover:bg-charcoal hover:text-cream transition-colors"
+        className="w-full border border-charcoal py-2.5 text-sm text-texto rounded-md hover:bg-sand/40 transition-colors"
       >
         Comprar
       </button>
@@ -60,14 +60,14 @@ export default function WhatsAppModal({ obra }: { obra: Obra }) {
             className="bg-cream max-w-sm w-full p-6 sm:p-8 rounded-md"
             onClick={(e) => e.stopPropagation()}
           >
-            <h3 className="font-display text-2xl mb-1 tracking-logo">
+            <h3 className="font-sans text-2xl mb-1">
               {obra.titulo}
             </h3>
-            <p className="text-sm text-graphite mb-5">{obra.artista}</p>
+            <p className="text-sm text-texto mb-5">{obra.artista}</p>
 
             {obra.tamano2 && obra.precio2 ? (
               <div className="mb-5 space-y-2">
-                <p className="text-xs uppercase text-stone mb-2">Elegí un tamaño</p>
+                <p className="text-xs uppercase text-texto mb-2">Elegí un tamaño</p>
                 {(["1", "2"] as const).map((opcion) => {
                   const t = opcion === "1" ? obra.tamano1 : obra.tamano2!;
                   const p = (opcion === "1" ? obra.precio1 : obra.precio2) ?? 0;
@@ -95,7 +95,7 @@ export default function WhatsAppModal({ obra }: { obra: Obra }) {
                 })}
               </div>
             ) : (
-              <p className="mb-5 text-sm text-charcoal">
+              <p className="mb-5 text-sm text-texto">
                 {obra.tamano1} — ${precio.toLocaleString("es-AR")}
               </p>
             )}
@@ -104,18 +104,18 @@ export default function WhatsAppModal({ obra }: { obra: Obra }) {
               href={link}
               target="_blank"
               rel="noopener noreferrer"
-              className="block w-full text-center bg-charcoal text-cream py-3 text-sm rounded-md hover:bg-graphite transition-colors"
+              className="block w-full text-center border border-texto text-texto py-3 text-sm rounded-md hover:bg-sand/40 transition-colors"
             >
               Continuar por WhatsApp
             </a>
 
-            <p className="font-sans text-xs text-stone text-center leading-relaxed mt-4">
+            <p className="font-sans text-xs text-texto text-center leading-relaxed mt-4">
               Si querés otro tamaño o marco,{" "}
               <a
                 href={linkPersonalizado}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="underline text-graphite hover:text-charcoal"
+                className="underline text-texto hover:text-texto"
               >
                 escribinos
               </a>{" "}
@@ -124,7 +124,7 @@ export default function WhatsAppModal({ obra }: { obra: Obra }) {
 
             <button
               onClick={() => setOpen(false)}
-              className="w-full text-center text-xs text-stone mt-4 hover:text-charcoal"
+              className="w-full text-center text-xs text-texto mt-4 underline underline-offset-4"
             >
               Cancelar
             </button>

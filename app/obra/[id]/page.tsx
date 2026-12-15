@@ -65,9 +65,10 @@ export default async function ObraPage({ params }: { params: { id: string } }) {
   );
 
   const boton =
-    "items-center justify-center gap-2.5 w-full bg-charcoal text-cream py-3.5 text-sm rounded-md hover:bg-graphite transition-colors";
+    "items-center justify-center gap-2.5 w-full border border-texto text-texto py-3.5 text-sm rounded-md hover:bg-sand/40 transition-colors";
+  const botonComprar = `${boton} bg-sand/30`;
   const botonSecundario =
-    "items-center justify-center gap-2.5 w-full border border-charcoal text-charcoal py-3.5 text-sm rounded-md hover:bg-charcoal hover:text-cream transition-colors";
+    "items-center justify-center gap-2.5 w-full border border-charcoal text-texto py-3.5 text-sm rounded-md hover:bg-sand/40 transition-colors";
 
   return (
     <main className="bg-cream min-h-screen pb-24 md:pb-0">
@@ -76,7 +77,7 @@ export default async function ObraPage({ params }: { params: { id: string } }) {
       <section className="pt-28 md:pt-32 pb-20 md:pb-28 px-6 md:px-12 max-w-6xl mx-auto">
         <Link
           href="/catalogo"
-          className="font-sans text-xs text-stone hover:text-charcoal inline-block mb-8"
+          className="font-sans text-xs text-texto underline underline-offset-4 inline-block mb-8"
         >
           ← Volver a obras
         </Link>
@@ -87,26 +88,26 @@ export default async function ObraPage({ params }: { params: { id: string } }) {
           </FadeIn>
 
           <FadeIn className="md:sticky md:top-28">
-            <h1 className="font-display text-charcoal text-3xl md:text-4xl tracking-logo mb-2">
+            <h1 className="font-sans text-texto text-xl md:text-2xl mb-2">
               {obra.titulo}
             </h1>
-            <p className="font-sans text-sm text-stone mb-6">
+            <p className="font-sans text-sm text-texto mb-6">
               {obra.artista}
               {obra.anio ? ` · ${obra.anio}` : ""}
             </p>
 
             {enStock && (
               <div className="border border-sand rounded-md p-5 mb-4">
-                <p className="font-sans text-xs text-stone uppercase tracking-wide">Stock inmediato</p>
-                <p className="font-sans text-2xl text-charcoal mt-2 mb-1">
+                <p className="font-sans text-xs text-texto uppercase">Stock inmediato</p>
+                <p className="font-sans text-2xl text-texto mt-2 mb-1">
                   ${obra.precio1!.toLocaleString("es-AR")}
                 </p>
-                <p className="font-sans text-sm text-graphite leading-relaxed">
+                <p className="font-sans text-sm text-texto leading-relaxed">
                   {obra.tamano1 ? `${obra.tamano1} aprox · ` : ""}Impresión fine art · Marupá · Vidrio float
                   <br />
                   Listo para entregar en CABA y alrededores
                 </p>
-                <a href={linkComprar} target="_blank" rel="noopener noreferrer" className={`hidden md:flex mt-4 ${boton}`}>
+                <a href={linkComprar} target="_blank" rel="noopener noreferrer" className={`hidden md:flex mt-4 ${botonComprar}`}>
                   <IconoWhatsApp className="w-[18px] h-[18px]" />
                   Comprar
                 </a>
@@ -114,13 +115,13 @@ export default async function ObraPage({ params }: { params: { id: string } }) {
             )}
 
             <div className={enStock ? "border border-sand rounded-md p-5" : ""}>
-              <p className="font-sans text-xs text-stone uppercase tracking-wide">Personalizado</p>
-              <p className="font-sans text-sm text-graphite leading-relaxed mt-2">
+              <p className="font-sans text-xs text-texto uppercase">Personalizado</p>
+              <p className="font-sans text-sm text-texto leading-relaxed mt-2">
                 Elegís tamaño, varilla, tono y paspartú. Te asesoramos y en 15 a 20 días te llega
                 listo para colgar. Envíos en CABA y alrededores.
               </p>
-              <p className="font-sans text-sm text-graphite mt-2">
-                <span className="text-stone">Tamaño máximo de impresión:</span>{" "}
+              <p className="font-sans text-sm text-texto mt-2">
+                <span className="text-texto">Tamaño máximo de impresión:</span>{" "}
                 {tamanoMax ? `hasta ${tamanoMax}` : "a consultar"}
               </p>
               <a
@@ -139,7 +140,7 @@ export default async function ObraPage({ params }: { params: { id: string } }) {
 
       {/* Celular: botón fijo abajo (reemplaza al botón redondo de WhatsApp en esta página) */}
       <div className="md:hidden fixed inset-x-0 bottom-0 z-40 bg-cream border-t border-sand px-6 pt-3 pb-5">
-        <a href={enStock ? linkComprar : linkArmar} target="_blank" rel="noopener noreferrer" className={`flex ${boton}`}>
+        <a href={enStock ? linkComprar : linkArmar} target="_blank" rel="noopener noreferrer" className={`flex ${enStock ? botonComprar : boton}`}>
           <IconoWhatsApp className="w-[18px] h-[18px]" />
           {enStock ? "Comprar" : "Armar mi cuadro"}
         </a>
