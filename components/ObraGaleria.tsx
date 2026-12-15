@@ -43,7 +43,7 @@ export default function ObraGaleria({
 
   return (
     <div>
-      <div className="relative">
+      <div className="relative group">
       <button
         type="button"
         onClick={() => setOpen(true)}
@@ -83,7 +83,7 @@ export default function ObraGaleria({
           <button
             type="button"
             onClick={() => mover(-1)}
-            className="absolute left-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-cream/60 border border-texto/30 text-texto flex items-center justify-center hover:bg-cream/90 transition-colors"
+            className="absolute left-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-cream/40 border border-texto/20 text-texto flex items-center justify-center hover:bg-cream/90 transition md:opacity-0 md:group-hover:opacity-100 md:focus-visible:opacity-100"
             aria-label="Foto anterior"
           >
             <span aria-hidden="true" className="text-lg leading-none -mt-0.5">&#8249;</span>
@@ -91,17 +91,20 @@ export default function ObraGaleria({
           <button
             type="button"
             onClick={() => mover(1)}
-            className="absolute right-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-cream/60 border border-texto/30 text-texto flex items-center justify-center hover:bg-cream/90 transition-colors"
+            className="absolute right-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-cream/40 border border-texto/20 text-texto flex items-center justify-center hover:bg-cream/90 transition md:opacity-0 md:group-hover:opacity-100 md:focus-visible:opacity-100"
             aria-label="Foto siguiente"
           >
             <span aria-hidden="true" className="text-lg leading-none -mt-0.5">&#8250;</span>
           </button>
-          <span className="absolute right-3 bottom-3 rounded-full bg-cream/60 border border-texto/30 text-texto text-[11px] px-2 py-0.5 pointer-events-none">
-            {actual + 1} / {fotos.length}
-          </span>
         </>
       )}
       </div>
+
+      {fotos.length > 1 && (
+        <p className="text-xs text-texto text-right mt-2">
+          {actual + 1} / {fotos.length}
+        </p>
+      )}
 
       {fotos.length > 1 && (
         <div className="flex gap-3 mt-4 flex-wrap">
