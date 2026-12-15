@@ -2,7 +2,7 @@ import FadeIn from "./FadeIn";
 
 export default function AboutSection() {
   return (
-    <section id="sobre" className="px-6 md:px-12 pt-24 pb-20 md:pt-36 md:pb-28">
+    <section id="sobre" className="px-6 md:px-12 pt-24 pb-20 md:pt-[72px] md:pb-28">
       <div className="max-w-4xl mx-auto text-center">
         <FadeIn>
           <p className="font-sans text-3xl md:text-4xl mb-6">
