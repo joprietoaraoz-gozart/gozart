@@ -15,6 +15,7 @@ export default function ObraGaleria({
 }) {
   const [actual, setActual] = useState(0);
   const [open, setOpen] = useState(false);
+  const [toqueX, setToqueX] = useState<number | null>(null);
 
   const mover = useCallback(
     (dir: -1 | 1) => setActual((i) => (i + dir + fotos.length) % fotos.length),
@@ -42,9 +43,17 @@ export default function ObraGaleria({
 
   return (
     <div>
+      <div className="relative">
       <button
         type="button"
         onClick={() => setOpen(true)}
+        onTouchStart={(e) => setToqueX(e.touches[0].clientX)}
+        onTouchEnd={(e) => {
+          if (toqueX === null || fotos.length < 2) return;
+          const dx = e.changedTouches[0].clientX - toqueX;
+          if (Math.abs(dx) > 40) mover(dx < 0 ? 1 : -1);
+          setToqueX(null);
+        }}
         className="relative aspect-[4/5] w-full overflow-hidden rounded-md cursor-zoom-in block"
         aria-label="Ampliar imagen"
       >
@@ -68,6 +77,31 @@ export default function ObraGaleria({
           </motion.div>
         </AnimatePresence>
       </button>
+
+      {fotos.length > 1 && (
+        <>
+          <button
+            type="button"
+            onClick={() => mover(-1)}
+            className="absolute left-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-cream/60 border border-texto/30 text-texto flex items-center justify-center hover:bg-cream/90 transition-colors"
+            aria-label="Foto anterior"
+          >
+            <span aria-hidden="true" className="text-lg leading-none -mt-0.5">&#8249;</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => mover(1)}
+            className="absolute right-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-cream/60 border border-texto/30 text-texto flex items-center justify-center hover:bg-cream/90 transition-colors"
+            aria-label="Foto siguiente"
+          >
+            <span aria-hidden="true" className="text-lg leading-none -mt-0.5">&#8250;</span>
+          </button>
+          <span className="absolute right-3 bottom-3 rounded-full bg-cream/60 border border-texto/30 text-texto text-[11px] px-2 py-0.5 pointer-events-none">
+            {actual + 1} / {fotos.length}
+          </span>
+        </>
+      )}
+      </div>
 
       {fotos.length > 1 && (
         <div className="flex gap-3 mt-4 flex-wrap">
